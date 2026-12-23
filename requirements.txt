@@ -1,0 +1,9 @@
+--extra-index-url https://download.pytorch.org/whl/cpu
+torch
+streamlit
+pymupdf
+sentence-transformers
+google-genai
+numpy
+pandas
+scikit-learn

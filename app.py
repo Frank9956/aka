@@ -1,5 +1,5 @@
 import os
-
+import psutil
 import numpy as np
 import streamlit as st
 from sentence_transformers import SentenceTransformer
@@ -28,6 +28,9 @@ def index_file(data, name):
 
 
 st.title("Autonomous Knowledge Agent")
+
+mb = psutil.Process().memory_info().rss / 1024**2
+st.sidebar.caption(f"Memory used: {mb:.0f} MB")
 typed_key = st.sidebar.text_input("Gemini API key", type="password")
 # The server key is never put in the text box, so visitors cannot reveal it.
 api_key = typed_key or os.getenv("GEMINI_API_KEY", "")
